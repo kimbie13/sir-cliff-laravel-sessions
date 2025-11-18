@@ -28,27 +28,39 @@
                     </div>
                 @endif
 
-                <form method="POST" action="/orders/update" novalidate>
+                <form method="POST" action="{{ route('orders.update', $order->id) }}" novalidate>
                     @csrf
-                    <input type="hidden" name="id" value="{{ $order->id ?? old('id') }}">
+                    @method('PATCH')
 
-                    <div class="form-floating mb-3">
-                        <input type="text" class="form-control" id="product" name="product" placeholder="Product" value="{{ old('product', $order->product ?? '') }}" required>
-                        <label for="product">Product</label>
+                    <input type="hidden" name="id" value="{{ $order->id }}">
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Select Category:</label>
+                        <select name="category_id" id="category" class="form-select" required>
+                            <option value="">Choose...</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}" {{ $category->id== $order->category_id ? 'selected' : '' }} > {{ $category->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <div class="form-floating mb-3">
-                        <input type="number" class="form-control" id="quantity" name="quantity" placeholder="Quantity" min="1" value="{{ old('quantity', $order->quantity ?? 1) }}" required>
+                        <input type="text" class="form-control" id="item_name" name="item_name" placeholder="Item Name" value="{{ $order->item_name }}" required>
+                        <label for="item_name">Item Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="number" class="form-control" id="quantity" name="quantity" placeholder="Quantity" min="1" value="{{ $order->quantity }}" required>
                         <label for="quantity">Quantity</label>
                     </div>
 
                     <div class="form-floating mb-3">
-                        <input type="number" step="0.01" class="form-control" id="price" name="price" placeholder="0.00" value="{{ old('price', $order->price ?? '') }}" required>
+                        <input type="number" step="0.01" class="form-control" id="price" name="price" placeholder="0.00" value="{{ $order->price }}" required>
                         <label for="price">Price (USD)</label>
                     </div>
 
                     <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary flex-grow-1">Save Changes</button>
+                        <button type="submit" class="btn btn-primary flex-grow-1">Edit Order</button>
                         <a href="/order" class="btn btn-outline-secondary">Cancel</a>
                     </div>
                 </form>
